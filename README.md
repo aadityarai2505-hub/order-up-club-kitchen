@@ -19,6 +19,7 @@ Open [http://localhost:5173](http://localhost:5173). You can also serve the file
 - Use the pencil on a ticket to edit or delete it.
 - Search orders or filter by chef and priority. Overdue unfinished orders are marked.
 - Add teammates under **Kitchen crew**. The summary updates as orders move.
+- Use **Change event details** to rename the event and set its date and location.
 - Changes stay in the current browser using localStorage. Each browser has its own board.
 
 The first visit starts with example event orders. Edit or delete them to make the board your own.

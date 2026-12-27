@@ -32,6 +32,7 @@ function avatar(chef) {
   return `<span class="avatar ${esc(chef.color || 'sage')}" aria-hidden="true">${esc(initials)}</span>`;
 }
 function renderSummary() {
+  $('#event-name').textContent = state.event.name || 'Club event';
   const summary = summarize(state.orders, state.chefs);
   for (const key of ['total','pending','served']) $('#' + key + '-count').textContent = summary[key];
   $('#chef-list').innerHTML = summary.chefs.map(c => `<div class="chef-item">${avatar(c)}<div><strong>${esc(c.name)}</strong><small>${c.total} orders · ${c.pending} pending</small></div></div>`).join('');
@@ -191,6 +192,7 @@ $('#edit-event').addEventListener('click', () => {
   eventForm.reset(); error(eventForm);
   locations = []; searchRequest++;
   eventForm.elements.date.value = state.event.date;
+  eventForm.elements.eventName.value = state.event.name || 'Club event';
   eventForm.elements.date.min = dateOffset();
   eventForm.elements.city.value = state.event.city;
   $('#location-label').hidden = true;
@@ -220,12 +222,14 @@ eventForm.addEventListener('submit', e => {
   e.preventDefault();
   const date = eventForm.elements.date.value;
   const city = eventForm.elements.city.value.trim();
+  const name = eventForm.elements.eventName.value.trim();
+  if (!name || name.length > 60) { error(eventForm, 'Enter an event name of up to 60 characters.'); return; }
   if (!validDate(date) || date < dateOffset()) { error(eventForm, 'Choose today or a future event date.'); return; }
   if (city !== state.event.city && !locations.length) { error(eventForm, 'Find and select a matching city first.'); return; }
   const location = locations.length ? locations[Number(eventForm.elements.location.value)] : state.event;
   if (!location) { error(eventForm, 'Select a matching location.'); return; }
-  state.event = { city: location.city, latitude: location.latitude, longitude: location.longitude, date };
-  $('#event-dialog').close(); save(); loadWeather(); toast('Event details saved.');
+  state.event = { name, city: location.city, latitude: location.latitude, longitude: location.longitude, date };
+  $('#event-dialog').close(); save(); renderSummary(); loadWeather(); toast('Event details saved.');
 });
 document.querySelectorAll('[data-close]').forEach(button => button.addEventListener('click', () => button.closest('dialog').close()));
 save(); render(); loadWeather();

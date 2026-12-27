@@ -55,7 +55,7 @@ export function seedData() {
     ['Share the team brief', 0, 'Low', 'dev', 'served']
   ];
   return {
-    version: 1, chefs, event: { ...DEFAULT_EVENT, date: dateOffset(2) },
+    version: 1, chefs, event: { ...DEFAULT_EVENT, name: 'Campus Fest', date: dateOffset(2) },
     orders: rows.map(([title, days, priority, chefId, stage], i) => ({
       id: 'sample-' + (i + 1), number: i + 1, title, deadline: dateOffset(days), priority, chefId, stage
     }))

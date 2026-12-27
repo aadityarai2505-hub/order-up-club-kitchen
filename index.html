@@ -34,9 +34,9 @@
     <div class="intro-grid">
       <section class="intro" aria-labelledby="page-title">
         <div class="intro-copy">
-          <div class="eyebrow"><span class="eyebrow-rule"></span> Club event workspace</div>
+          <div class="eyebrow"><span class="eyebrow-rule"></span> <span id="event-name">Campus Fest</span> · Club workspace</div>
           <h1 id="page-title">The kitchen board<span class="title-dot">.</span></h1>
-          <p>From the first to-do to the final serve, keep your team’s event plans moving.</p>
+          <p>Keep track of who’s doing what as your team gets ready for the event.</p>
         </div>
         <svg class="cloche-art" viewBox="0 0 230 170" aria-hidden="true">
           <g fill="none" stroke="#69442b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -71,7 +71,7 @@
     </div>
     <section id="board" class="board-section" aria-labelledby="board-title">
       <div class="section-heading">
-        <div><div class="eyebrow">Service line</div><h2 id="board-title">Order tickets</h2></div>
+        <div><div class="eyebrow">Task board</div><h2 id="board-title">Order tickets</h2></div>
         <div class="filters">
           <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Find an order" aria-label="Find an order"></label>
           <select id="chef-filter" aria-label="Filter by chef"><option value="all">All chefs</option></select>
@@ -111,6 +111,7 @@
   <dialog id="event-dialog">
     <form id="event-form">
       <div class="dialog-heading"><div><div class="eyebrow">Outdoor planning</div><h2>Event details</h2></div><button type="button" class="close" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <label>Event name<input name="eventName" maxlength="60" required placeholder="e.g. Campus Fest"></label>
       <label>Event date<input name="date" type="date" required></label>
       <label>Find a city<input name="city" maxlength="80" required placeholder="City, country"></label>
       <button type="button" id="find-city" class="secondary">Find location</button>
