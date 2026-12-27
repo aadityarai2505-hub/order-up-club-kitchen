@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#30251e">
+  <title>Order Up! · Club kitchen</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M3 17h18M5 15a7 7 0 0 1 14 0M10 5h4m-2 0v3M2 20h20"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="m4 16 12-12 4 4L8 20l-5 1 1-5Zm10-10 4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3m3 0-1 14H7L6 7m4 4v6m4-6v6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15m-6-6 6 6-6 6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2"/></symbol>
+  </svg>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top" aria-label="Order Up home">
+        <span class="brand-icon"><svg class="icon"><use href="#i-cloche"/></svg></span>
+        <span>Order Up! <small>Club kitchen</small></span>
+      </a>
+      <nav aria-label="Main navigation"><a href="#board">Order board</a><a href="#chefs">Chefs</a></nav>
+      <button class="primary" id="new-order"><svg class="icon"><use href="#i-plus"/></svg> New order</button>
+    </div>
+  </header>
+  <main id="top" class="container">
+    <div class="intro-grid">
+      <section class="intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <div class="eyebrow"><span class="eyebrow-rule"></span> Club event workspace</div>
+          <h1 id="page-title">The kitchen board<span class="title-dot">.</span></h1>
+          <p>From the first to-do to the final serve, keep your team’s event plans moving.</p>
+        </div>
+        <svg class="cloche-art" viewBox="0 0 230 170" aria-hidden="true">
+          <g fill="none" stroke="#69442b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M24 130q86 8 177 0l-5 10q-83 9-166 0Z" fill="#e6a856"/>
+            <path d="M38 125c4-42 31-67 73-67 42 0 69 28 74 67Z" fill="#f8e5b6"/>
+            <path d="M48 117c6-31 25-48 51-52m-46 54 7-17m110 14 5 8"/>
+            <path d="M99 57q12-5 24 0m-16-3 1-7h7l2 7" fill="#e6a856"/>
+            <path d="M30 125q79 5 161 0M34 145q77 6 153 0"/>
+            <path d="M78 45c-9-8 7-13 0-23m31 18c-10-11 8-17 0-29m30 34c-8-8 6-13 1-22"/>
+            <path d="m18 57 3 8 8 3-8 2-3 8-2-8-8-2 8-3Zm180 26 2 6 6 2-6 2-2 6-2-6-6-2 6-2Z" fill="#e6a856"/>
+            <path d="m13 107 10 2m170-61 10-5m-40 104 25 2"/>
+          </g>
+        </svg>
+        <div class="stats" aria-label="Kitchen summary">
+          <div><strong id="total-count">0</strong><span>Total orders</span></div>
+          <div><strong id="pending-count">0</strong><span>Pending</span></div>
+          <div><strong id="served-count">0</strong><span>Served</span></div>
+        </div>
+      </section>
+      <section class="weather" aria-labelledby="weather-title">
+        <div class="weather-head"><div><div class="eyebrow">Secret ingredient</div><h2 id="weather-title">Event weather</h2></div>
+          <svg class="weather-art" viewBox="0 0 76 66" aria-hidden="true">
+            <g stroke="#546c4c" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="46" cy="22" r="12" fill="#efbd58"/><path d="M46 3v4m0 30v4M27 22h4m30 0h5M32 8l4 4m20 20 4 4M60 8l-4 4" fill="none"/>
+              <path d="M13 50a10 10 0 0 1 6-18 14 14 0 0 1 26 3 9 9 0 1 1 7 15Z" fill="#f8f5e6"/>
+            </g>
+          </svg>
+        </div>
+        <div id="weather-content" aria-live="polite"><p>Loading the forecast…</p></div>
+        <div class="weather-footer"><button class="text-button" id="edit-event">Change event details <span aria-hidden="true">↗</span></button><a href="https://open-meteo.com/" target="_blank" rel="noreferrer">Open-Meteo</a></div>
+      </section>
+    </div>
+    <section id="board" class="board-section" aria-labelledby="board-title">
+      <div class="section-heading">
+        <div><div class="eyebrow">Service line</div><h2 id="board-title">Order tickets</h2></div>
+        <div class="filters">
+          <label class="search"><svg class="icon"><use href="#i-search"/></svg><input id="search" type="search" placeholder="Find an order" aria-label="Find an order"></label>
+          <select id="chef-filter" aria-label="Filter by chef"><option value="all">All chefs</option></select>
+          <select id="priority-filter" aria-label="Filter by priority"><option value="all">All priorities</option><option>High</option><option>Medium</option><option>Low</option></select>
+        </div>
+      </div>
+      <div id="board-lanes" class="lanes"></div>
+    </section>
+    <section id="chefs" class="chef-section" aria-labelledby="chefs-title">
+      <div class="section-heading"><div><div class="eyebrow">The team</div><h2 id="chefs-title">Kitchen crew</h2></div>
+        <button class="secondary" id="add-chef"><svg class="icon"><use href="#i-plus"/></svg> Add chef</button></div>
+      <div id="chef-list" class="chef-list"></div>
+    </section>
+    <p id="save-note" class="save-note">Changes are saved in this browser.</p>
+  </main>
+  <div id="notice" class="toast" role="status" hidden></div>
+  <dialog id="order-dialog">
+    <form id="order-form" novalidate>
+      <div class="dialog-heading"><div><div class="eyebrow">Kitchen ticket</div><h2 id="order-dialog-title">New order</h2></div><button type="button" class="close" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <label>Order title<input name="title" maxlength="90" required placeholder="e.g. Book the event hall"></label>
+      <label>Deadline<input name="deadline" type="date" required></label>
+      <div class="form-row"><label>Priority<select name="priority"><option>High</option><option selected>Medium</option><option>Low</option></select></label>
+        <label>Assigned chef<select name="chefId" required></select></label></div>
+      <label>Section<select name="stage"><option value="todo">To Do</option><option value="progress">In Progress</option><option value="served">Served</option></select></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button type="button" id="delete-order" class="delete-button" hidden>Delete order</button><button type="submit" class="primary">Save order</button></div>
+    </form>
+  </dialog>
+  <dialog id="chef-dialog">
+    <form id="chef-form">
+      <div class="dialog-heading"><div><div class="eyebrow">Kitchen crew</div><h2>Add a chef</h2></div><button type="button" class="close" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <label>Chef name<input name="name" maxlength="40" required placeholder="Team member’s name"></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="primary">Add chef</button></div>
+    </form>
+  </dialog>
+  <dialog id="event-dialog">
+    <form id="event-form">
+      <div class="dialog-heading"><div><div class="eyebrow">Outdoor planning</div><h2>Event details</h2></div><button type="button" class="close" data-close aria-label="Close"><svg class="icon"><use href="#i-close"/></svg></button></div>
+      <label>Event date<input name="date" type="date" required></label>
+      <label>Find a city<input name="city" maxlength="80" required placeholder="City, country"></label>
+      <button type="button" id="find-city" class="secondary">Find location</button>
+      <label id="location-label" hidden>Matching locations<select name="location"></select></label>
+      <p class="form-error" role="alert" hidden></p>
+      <div class="dialog-actions"><button class="primary">Save event details</button></div>
+    </form>
+  </dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
